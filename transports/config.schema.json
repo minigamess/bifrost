@@ -246,6 +246,12 @@
         },
         "huggingface": {
           "$ref": "#/$defs/provider"
+        },
+        "minimax-cn-coding-plan": {
+          "$ref": "#/$defs/provider"
+        },
+        "minimax-coding-plan": {
+          "$ref": "#/$defs/provider"
         }
       },
       "additionalProperties": true

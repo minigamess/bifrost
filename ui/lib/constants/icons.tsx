@@ -302,6 +302,35 @@ export const ProviderIcons = {
 		);
 	},
 
+	minimax: ({ size = "md", className = "" }: IconProps) => {
+		const resolvedSize = resolveSize(size);
+
+		return (
+			<svg
+				width={resolvedSize}
+				height={resolvedSize}
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 320 320"
+				className={className}
+				fill="none"
+			>
+				<rect width="320" height="320" rx="64" fill="#00A671" />
+				<text
+					x="160"
+					y="180"
+					fontSize="120"
+					fontFamily="Arial, sans-serif"
+					fontWeight="bold"
+					fill="white"
+					textAnchor="middle"
+					dominantBaseline="middle"
+				>
+					M
+				</text>
+			</svg>
+		);
+	},
+
 	mistral: ({ size = "md", className = "" }: IconProps) => {
 		const resolvedSize = resolveSize(size);
 

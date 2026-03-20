@@ -48,6 +48,7 @@ export const ModelPlaceholders = {
 	replicate: "e.g. meta/llama3-1-8b-instruct, black-forest-labs/flux-dev",
 	vllm: "e.g. Qwen/Qwen3-0.6B, Qwen/Qwen3-1.5B",
 	runway: "e.g. gen4_turbo_image_to_video, gen3a_turbo_image_to_video",
+	minimax: "e.g. MiniMax-Text-01, MiniMax-Embedding-01",
 };
 
 export const isKeyRequiredByProvider: Record<ProviderName, boolean> = {
@@ -73,6 +74,7 @@ export const isKeyRequiredByProvider: Record<ProviderName, boolean> = {
 	replicate: true,
 	runway: true,
 	vllm: false,
+	minimax: true,
 };
 
 export const DefaultNetworkConfig = {
