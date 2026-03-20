@@ -28,6 +28,7 @@ import (
 	"github.com/maximhq/bifrost/core/providers/gemini"
 	"github.com/maximhq/bifrost/core/providers/groq"
 	"github.com/maximhq/bifrost/core/providers/huggingface"
+	"github.com/maximhq/bifrost/core/providers/minimax"
 	"github.com/maximhq/bifrost/core/providers/mistral"
 	"github.com/maximhq/bifrost/core/providers/nebius"
 	"github.com/maximhq/bifrost/core/providers/ollama"
@@ -3614,6 +3615,16 @@ func (bifrost *Bifrost) createBaseProvider(providerKey schemas.ModelProvider, co
 		return vllm.NewVLLMProvider(config, bifrost.logger)
 	case schemas.Runway:
 		return runway.NewRunwayProvider(config, bifrost.logger)
+	case schemas.MinimaxCNCodingPlan:
+		if config.NetworkConfig.BaseURL == "" {
+			config.NetworkConfig.BaseURL = "https://api.minimaxi.com/v1"
+		}
+		return minimax.NewMinimaxProvider(config, bifrost.logger)
+	case schemas.MinimaxCodingPlan:
+		if config.NetworkConfig.BaseURL == "" {
+			config.NetworkConfig.BaseURL = "https://api.minimaxi.io/v1"
+		}
+		return minimax.NewMinimaxProvider(config, bifrost.logger)
 	default:
 		return nil, fmt.Errorf("unsupported provider: %s", targetProviderKey)
 	}
