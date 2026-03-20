@@ -50,6 +50,7 @@ export const ModelPlaceholders = {
 	runway: "e.g. gen4_turbo_image_to_video, gen3a_turbo_image_to_video",
 	minimax: "e.g. MiniMax-Text-01, MiniMax-Embedding-01",
 	bailian: "e.g. qwen3.5-plus, kimi-k2.5, glm-5, MiniMax-M2.5",
+	siliconflow: "e.g. Pro/zai-org/GLM-4.7, deepseek-ai/DeepSeek-V3",
 };
 
 export const isKeyRequiredByProvider: Record<ProviderName, boolean> = {
@@ -77,6 +78,7 @@ export const isKeyRequiredByProvider: Record<ProviderName, boolean> = {
 	vllm: false,
 	minimax: true,
 	bailian: true,
+	siliconflow: true,
 };
 
 export const DefaultNetworkConfig = {

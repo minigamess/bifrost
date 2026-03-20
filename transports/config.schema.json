@@ -255,6 +255,9 @@
         },
         "bailian-coding-plan": {
           "$ref": "#/$defs/provider"
+        },
+        "siliconflow": {
+          "$ref": "#/$defs/provider"
         }
       },
       "additionalProperties": true
