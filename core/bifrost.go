@@ -21,6 +21,7 @@ import (
 	"github.com/maximhq/bifrost/core/mcp/codemode/starlark"
 	"github.com/maximhq/bifrost/core/providers/anthropic"
 	"github.com/maximhq/bifrost/core/providers/azure"
+	"github.com/maximhq/bifrost/core/providers/bailian"
 	"github.com/maximhq/bifrost/core/providers/bedrock"
 	"github.com/maximhq/bifrost/core/providers/cerebras"
 	"github.com/maximhq/bifrost/core/providers/cohere"
@@ -3625,6 +3626,11 @@ func (bifrost *Bifrost) createBaseProvider(providerKey schemas.ModelProvider, co
 			config.NetworkConfig.BaseURL = "https://api.minimaxi.io/v1"
 		}
 		return minimax.NewMinimaxProvider(config, bifrost.logger)
+	case schemas.BailianCodingPlan:
+		if config.NetworkConfig.BaseURL == "" {
+			config.NetworkConfig.BaseURL = "https://coding.dashscope.aliyuncs.com/v1"
+		}
+		return bailian.NewBailianProvider(config, bifrost.logger)
 	default:
 		return nil, fmt.Errorf("unsupported provider: %s", targetProviderKey)
 	}
