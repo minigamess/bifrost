@@ -40,6 +40,7 @@ import (
 	"github.com/maximhq/bifrost/core/providers/replicate"
 	"github.com/maximhq/bifrost/core/providers/runway"
 	"github.com/maximhq/bifrost/core/providers/sgl"
+	"github.com/maximhq/bifrost/core/providers/siliconflow"
 	providerUtils "github.com/maximhq/bifrost/core/providers/utils"
 	"github.com/maximhq/bifrost/core/providers/vertex"
 	"github.com/maximhq/bifrost/core/providers/vllm"
@@ -3631,6 +3632,11 @@ func (bifrost *Bifrost) createBaseProvider(providerKey schemas.ModelProvider, co
 			config.NetworkConfig.BaseURL = "https://coding.dashscope.aliyuncs.com/v1"
 		}
 		return bailian.NewBailianProvider(config, bifrost.logger)
+	case schemas.SiliconFlow:
+		if config.NetworkConfig.BaseURL == "" {
+			config.NetworkConfig.BaseURL = "https://api.siliconflow.cn/v1"
+		}
+		return siliconflow.NewSiliconFlowProvider(config, bifrost.logger)
 	default:
 		return nil, fmt.Errorf("unsupported provider: %s", targetProviderKey)
 	}
