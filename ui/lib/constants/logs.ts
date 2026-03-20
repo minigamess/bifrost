@@ -23,6 +23,7 @@ export const KnownProvidersNames = [
 	"vllm",
 	"runway",
 	"minimax",
+	"bailian",
 ] as const;
 
 // Local Provider type derived from KNOWN_PROVIDERS constant
@@ -100,6 +101,7 @@ export const ProviderLabels: Record<ProviderName, string> = {
 	vllm: "vLLM",
 	runway: "Runway",
 	minimax: "MiniMax",
+	bailian: "Bailian",
 } as const;
 
 // Helper function to get provider label, supporting custom providers

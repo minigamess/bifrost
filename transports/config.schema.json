@@ -252,6 +252,9 @@
         },
         "minimax-coding-plan": {
           "$ref": "#/$defs/provider"
+        },
+        "bailian-coding-plan": {
+          "$ref": "#/$defs/provider"
         }
       },
       "additionalProperties": true

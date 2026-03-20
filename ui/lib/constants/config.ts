@@ -49,6 +49,7 @@ export const ModelPlaceholders = {
 	vllm: "e.g. Qwen/Qwen3-0.6B, Qwen/Qwen3-1.5B",
 	runway: "e.g. gen4_turbo_image_to_video, gen3a_turbo_image_to_video",
 	minimax: "e.g. MiniMax-Text-01, MiniMax-Embedding-01",
+	bailian: "e.g. qwen3.5-plus, kimi-k2.5, glm-5, MiniMax-M2.5",
 };
 
 export const isKeyRequiredByProvider: Record<ProviderName, boolean> = {
@@ -75,6 +76,7 @@ export const isKeyRequiredByProvider: Record<ProviderName, boolean> = {
 	runway: true,
 	vllm: false,
 	minimax: true,
+	bailian: true,
 };
 
 export const DefaultNetworkConfig = {
